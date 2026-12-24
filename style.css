@@ -83,9 +83,16 @@ h1 b { display: block; font-weight: inherit; }
 .cover::after { content: ""; position: absolute; inset: 0; border-radius: 22px; }
 .demo { position: relative; z-index: 1; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .demo:hover { color: var(--blue); }
+.orange .demo:hover { color: #fff; }
 .go { display: inline-flex; align-items: center; gap: 12px; font-weight: 700; }
 .go i { width: 1.05em; height: 1.05em; background: currentColor; clip-path: polygon(18% 0, 100% 0, 100% 82%, 84% 82%, 84% 27%, 11% 100%, 0 89%, 73% 16%, 18% 16%); transition: transform .4s var(--out); }
 a:hover .go i, .go:hover i { transform: translate(5px, -5px); }
+
+/* Objectif */
+.goal { display: grid; grid-template-columns: 1fr 1.25fr; gap: 50px; padding: 110px var(--pad) 30px; }
+.goal h2 { font-size: clamp(42px, 6vw, 88px); }
+.goal p { color: #cbd2ea; font-size: clamp(18px, 1.5vw, 21px); max-width: 34em; }
+.goal .big { color: inherit; font-size: clamp(27px, 3vw, 44px); font-weight: 700; line-height: 1.15; margin-bottom: 26px; }
 
 /* Parcours */
 .path { display: grid; grid-template-columns: 1fr 1.25fr; gap: 50px; padding: 110px var(--pad); }
@@ -140,6 +147,7 @@ footer :focus-visible, .orange:focus-visible { outline-color: var(--ink); }
   .card { position: static; min-height: 0; padding-block: 40px; }
   .card > div { grid-template-columns: 1fr; gap: 20px; }
   .card .fact { margin-bottom: 0; }
+  .goal { grid-template-columns: 1fr; gap: 26px; padding-block: 70px 10px; }
   .path { grid-template-columns: 1fr; padding-block: 70px; }
   .path h2 { position: static; }
   .skills { padding-bottom: 80px; }

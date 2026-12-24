@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mode" content="demo">
+<title>Mini SOC – Mohamed Chedi Aloui</title>
+<meta name="description" content="Démonstration du Mini SOC : de vraies alertes Wazuh enregistrées dans mon labo.">
+<link rel="icon" href="../img/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <a class="nom" href="#accueil">Mini SOC</a>
+  <nav aria-label="Pages">
+    <a href="#accueil">Accueil</a><a href="#alertes">Alertes</a><a href="#regles">Règles</a>
+  </nav>
+  <p class="lien"><i id="voyant"></i><span id="lien">Connexion</span></p>
+</header>
+<div class="page">
+<p id="demo" class="demo" hidden>Démonstration : vraies alertes de mes tests du 24 décembre 2026. Vos changements ne sont pas gardés. <a href="../#projets">Retour au portfolio</a></p>
+<p id="erreur" class="erreur" role="alert" hidden></p>
+
+<main>
+  <section id="accueil">
+    <div class="haut">
+    <div>
+    <h1 id="phrase">Chargement</h1>
+    <dl class="etat">
+      <div><dt>Serveur surveillé</dt><dd id="serveur">…</dd></div>
+      <div><dt>Alertes en 24 heures</dt><dd id="total">…</dd></div>
+      <div><dt>Incidents résolus</dt><dd id="resolus">…</dd></div>
+    </dl>
+    </div>
+    <div class="activite">
+    <h2>Activité des dernières 24 heures</h2>
+    <div id="barres" class="barres" role="img"></div>
+    <div class="heures" aria-hidden="true"><span>il y a 24 h</span><span>maintenant</span></div>
+    </div>
+    </div>
+    <h2>Incidents à traiter</h2>
+    <ul id="a-traiter" class="liste"></ul>
+  </section>
+
+  <section id="alertes" hidden>
+    <h1>Alertes</h1>
+    <form class="filtres" role="search">
+      <label>Rechercher <input id="recherche" type="search" autocomplete="off"></label>
+      <label>Afficher <select id="type"><option value="incident">Mes règles</option><option value="tout">Toutes les alertes</option></select></label>
+      <label>Suivi <select id="statut"><option value="">Tous</option><option>nouveau</option><option>en cours</option><option>résolu</option></select></label>
+    </form>
+    <p id="compte" aria-live="polite"></p>
+    <ul id="toutes" class="liste"></ul>
+  </section>
+
+  <section id="regles" hidden>
+    <h1>Règles</h1>
+    <div id="liste-regles" class="regles"></div>
+  </section>
+</main>
+</div>
+
+<dialog id="fiche" aria-labelledby="f-titre">
+  <form method="dialog"><button class="fermer">Fermer</button></form>
+  <p id="f-meta" class="meta"></p>
+  <h2 id="f-titre"></h2>
+  <p id="f-detail"></p>
+  <h3>Pourquoi c'est important</h3><p id="f-risque"></p>
+  <h3>Quoi faire</h3><ol id="f-actions"></ol>
+  <h3>Journal reçu</h3><pre id="f-journal"></pre>
+  <form id="suivi">
+    <h3>Suivi</h3>
+    <label>État <select id="f-statut"><option>nouveau</option><option>en cours</option><option>résolu</option></select></label>
+    <label>Notes de l'analyste <textarea id="f-note" rows="4" maxlength="4000"></textarea></label>
+    <button class="principal">Enregistrer</button> <span id="f-ok" role="status"></span>
+  </form>
+</dialog>
+</body>
+</html>
