@@ -71,6 +71,7 @@ h1 b { display: block; font-weight: inherit; }
 .card > div { display: grid; grid-template-columns: 1fr auto; gap: 34px 50px; align-items: end; }
 .card:nth-child(2) { top: 40px; }
 .card:nth-child(3) { top: 56px; }
+.card:nth-child(4) { top: 72px; }
 .blue { background: var(--blue); color: #fff; }
 .orange { background: var(--orange); color: var(--ink); }
 .light { background: var(--paper); color: var(--ink); }
