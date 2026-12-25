@@ -97,8 +97,9 @@ $$(".fiche").forEach((f) => f.addEventListener("click", (e) => {
 }));
 
 /* Au clavier, une carte recouverte par la suivante revient à l'écran */
-cards[0].addEventListener("focusin", (e) => {
-  if (e.target.matches(":focus-visible") && cards[1].getBoundingClientRect().top < e.target.getBoundingClientRect().bottom) {
-    $(".stack").scrollIntoView();
+cards.forEach((card, i) => card.addEventListener("focusin", (e) => {
+  const next = cards[i + 1];
+  if (next && e.target.matches(":focus-visible") && next.getBoundingClientRect().top < e.target.getBoundingClientRect().bottom) {
+    scrollTo({ top: $(".stack").getBoundingClientRect().top + scrollY + cards.slice(0, i).reduce((h, c) => h + c.offsetHeight + 34, 0) - 90 });
   }
-});
+}));

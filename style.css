@@ -66,11 +66,16 @@ h1 i { display: inline-block; font-style: normal; font-weight: var(--g, 800); tr
 .projects { padding: 90px var(--pad) 60px; }
 .projects h2 { margin-bottom: 44px; }
 .stack { display: grid; gap: 34px; }
-.card { position: sticky; top: 24px; display: grid; align-items: center; min-height: min(440px, calc(100svh - 90px)); padding: clamp(28px, 5vw, 76px); border-radius: 22px; text-decoration: none; transform-origin: 50% 0; }
+.card { position: sticky; top: 24px; display: grid; align-items: center; min-height: min(440px, calc(100svh - 120px)); padding: clamp(28px, 5vw, 76px); border-radius: 22px; text-decoration: none; transform-origin: 50% 0; }
 .card > div { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px clamp(40px, 7vw, 120px); align-items: end; }
-.card:nth-child(2) { top: 48px; }
+.card:nth-child(2) { top: 40px; }
+.card:nth-child(3) { top: 56px; }
+.card:nth-child(4) { top: 72px; }
+.card:nth-child(5) { top: 88px; }
 .blue { background: var(--blue); color: #fff; }
 .orange { background: var(--orange); color: var(--ink); }
+.light { background: var(--paper); color: var(--ink); }
+.light .btn:hover { background: var(--orange); }
 .card h3 { grid-column: 1 / -1; font-size: clamp(36px, 6.4vw, 104px); font-stretch: 120%; font-weight: 800; letter-spacing: -.035em; line-height: .98; }
 .card p { font-size: clamp(18px, 1.55vw, 22px); line-height: 1.4; max-width: 31em; }
 .links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
@@ -82,17 +87,6 @@ h1 i { display: inline-block; font-style: normal; font-weight: var(--g, 800); tr
 .go { display: inline-flex; align-items: center; gap: 12px; font-weight: 700; text-decoration: none; }
 .go i { width: 1.05em; height: 1.05em; background: currentColor; clip-path: polygon(18% 0, 100% 0, 100% 82%, 84% 82%, 84% 27%, 11% 100%, 0 89%, 73% 16%, 18% 16%); transition: transform .4s var(--out); }
 a:hover .go i, .go:hover i { transform: translate(5px, -5px); }
-.more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 clamp(28px, 4vw, 64px); margin-top: 90px; }
-.more li { display: grid; grid-row: span 5; grid-template-rows: subgrid; padding-top: 24px; border-top: 5px solid var(--orange); }
-.more h3 { font-size: clamp(25px, 2vw, 38px); }
-.more p { color: #cbd2ea; margin-top: 14px; }
-.more .cases { padding-top: 26px; color: var(--orange); }
-.more .fact { color: var(--paper); font-weight: 700; margin-top: 12px; }
-.more .links { margin-top: 24px; color: var(--paper); }
-.more .links a:hover { color: var(--orange); }
-.more .btn { background: var(--paper); color: var(--ink); font-size: 16px; padding: 9px 18px; }
-.more .btn:hover { background: var(--orange); }
-.more .links { gap: 10px 20px; font-size: 17px; }
 
 /* Preuves animées */
 .preuve p { font-weight: 700; }
@@ -193,8 +187,6 @@ footer :focus-visible, .orange:focus-visible { outline-color: var(--ink); }
   .card { position: static; min-height: 0; padding-block: 40px; }
   .card > div { grid-template-columns: 1fr; gap: 26px; }
   .deux { grid-template-columns: 1fr; margin: 34px 0; }
-  .more li { grid-row: auto; grid-template-rows: none; }
-  .more { grid-template-columns: 1fr; gap: 50px; margin-top: 60px; }
   .goal { grid-template-columns: 1fr; gap: 26px; padding-block: 70px 10px; }
   .path { grid-template-columns: 1fr; padding-block: 70px; }
   .path h2 { position: static; }
