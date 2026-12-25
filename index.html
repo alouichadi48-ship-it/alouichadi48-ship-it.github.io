@@ -35,7 +35,7 @@
 <main>
 <section class="hero" id="accueil">
   <div class="intro">
-    <h1 aria-label="Mohamed Chedi Aloui"><span><b>Mohamed</b></span><span><b>Chedi</b></span><span><b>Aloui</b></span></h1>
+    <h1 aria-label="Mohamed Chedi Aloui"><span><b><i style=--i:0>M</i><i style=--i:1>o</i><i style=--i:2>h</i><i style=--i:3>a</i><i style=--i:4>m</i><i style=--i:5>e</i><i style=--i:6>d</i></b></span><span><b><i style=--i:0>C</i><i style=--i:1>h</i><i style=--i:2>e</i><i style=--i:3>d</i><i style=--i:4>i</i></b></span><span><b><i style=--i:0>A</i><i style=--i:1>l</i><i style=--i:2>o</i><i style=--i:3>u</i><i style=--i:4>i</i></b></span></h1>
     <p class="lead">Étudiant en Réseaux et Services Informatiques (RSI) à l'ISET de Radès. Candidat en Master 1, rentrée 2027.</p>
     <p class="social">
       <a class="cv" href="CV_Mohamed_Chedi_Aloui.pdf" download>Télécharger mon CV</a>
@@ -46,61 +46,68 @@
   </div>
   <div class="portrait">
     <img src="img/photo.webp" width="900" height="900" alt="Portrait de Mohamed Chedi Aloui">
-    <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="97" pathLength="1"/></svg>
   </div>
 </section>
 
 <section class="projects" id="projets">
   <h2 class="rv">Projets</h2>
   <div class="stack">
-    <a class="card blue" href="https://github.com/alouichadi48-ship-it/reseau-entreprise-huawei-ensp" target="_blank" rel="noopener">
+    <article class="card blue">
       <div>
         <h3>Réseau d'entreprise multisite</h3>
-        <p class="fact">14 VLAN, 19 règles de pare-feu, 4 points d'accès</p>
-        <p>Deux sites et une ONG sous Huawei eNSP : pare-feu, Wi-Fi centralisé et VPN depuis un vrai PC Windows.</p>
-        <span class="go">Voir sur GitHub <i aria-hidden="true"></i></span>
+        <div class="txt">
+          <p>Deux sites, une ONG, 14 VLAN et 19 règles de pare-feu sous Huawei eNSP. Un employé se connecte de l'extérieur et ne voit que ses dossiers.</p>
+          <p class="links"><button class="btn" type="button" data-fiche="huawei">Lire le projet</button> <a class="go" href="https://github.com/alouichadi48-ship-it/reseau-entreprise-huawei-ensp" target="_blank" rel="noopener">GitHub <i aria-hidden="true"></i></a></p>
+        </div>
+        <div class="preuve play">
+          <p>Par le VPN, depuis un vrai PC Windows</p>
+          <dl>
+            <div style="--i:0"><dt>Portail Intranet</dt><dd class="oui">ouvert</dd></div>
+            <div style="--i:1"><dt>Dossier Direction</dt><dd class="oui">lecture et écriture</dd></div>
+            <div style="--i:2"><dt>Dossier Finance</dt><dd class="non">refusé</dd></div>
+            <div style="--i:3"><dt>Dossier IT</dt><dd class="non">refusé</dd></div>
+          </dl>
+        </div>
       </div>
-    </a>
+    </article>
     <article class="card orange">
       <div>
         <h3>Mini SOC</h3>
-        <p class="fact"><a class="demo" href="mini-soc/">Essayer la démo en ligne</a></p>
-        <p>Wazuh surveille un serveur Linux avec mes propres règles, et mon site affiche les incidents. Un service arrêté est détecté en 9 secondes.</p>
-        <a class="go cover" href="https://github.com/alouichadi48-ship-it/mini-soc-wazuh" target="_blank" rel="noopener">Voir sur GitHub <i aria-hidden="true"></i></a>
-      </div>
-    </article>
-    <a class="card blue" href="https://github.com/alouichadi48-ship-it/one-tech-reseau-multisite" target="_blank" rel="noopener">
-      <div>
-        <h3>One Tech multisite</h3>
-        <p class="fact">Une panne détectée en 30 secondes</p>
-        <p>Trois sites sous EVE-NG avec deux routeurs centraux, un VPN IPsec, pfSense, la supervision Zabbix et des sauvegardes Ansible.</p>
-        <span class="go">Voir sur GitHub <i aria-hidden="true"></i></span>
-      </div>
-    </a>
-    <a class="card orange" href="https://github.com/alouichadi48-ship-it/secure-ha-enterprise-network" target="_blank" rel="noopener">
-      <div>
-        <h3>Secure &amp; HA Network</h3>
-        <p class="fact">15 tests d'accès sur 15 conformes</p>
-        <p>Le réseau d'une clinique fictive sous Packet Tracer. Un routeur de sortie tombe, aucun ping n'est perdu.</p>
-        <span class="go">Voir sur GitHub <i aria-hidden="true"></i></span>
-      </div>
-    </a>
-    <article class="card light">
-      <div>
-        <h3>Market Lab</h3>
-        <p class="fact"><a class="demo" href="https://onyx-market-lab.pages.dev" target="_blank" rel="noopener">Essayer la démo en ligne</a></p>
-        <p>Une application déployée avec Docker, Kubernetes et Ansible, puis surveillée avec Prometheus et Grafana.</p>
-        <a class="go cover" href="https://github.com/alouichadi48-ship-it/ONYX-Market-Lab" target="_blank" rel="noopener">Voir sur GitHub <i aria-hidden="true"></i></a>
+        <div class="txt">
+          <p>Wazuh surveille un serveur Linux avec mes propres règles. Mon site affiche les incidents, explique quoi faire et garde le suivi.</p>
+          <p class="links"><button class="btn" type="button" data-fiche="soc">Lire le projet</button> <a class="lien" href="mini-soc/">Essayer la démo</a> <a class="go" href="https://github.com/alouichadi48-ship-it/mini-soc-wazuh" target="_blank" rel="noopener">GitHub <i aria-hidden="true"></i></a></p>
+        </div>
+        <div class="preuve play">
+          <p class="gros"><span data-compte="9">9</span> secondes</p>
+          <div class="cases" style="--n:9" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i></div>
+          <p class="bouts"><span>Service web arrêté</span><span>Alerte</span></p>
+        </div>
       </div>
     </article>
   </div>
+  <ul class="more">
+    <li class="rv"><h3>One Tech multisite</h3>
+      <p>Trois sites sous EVE-NG avec deux routeurs centraux, un VPN IPsec, pfSense, Zabbix et Ansible.</p>
+      <div class="cases play" style="--n:30" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i><i style="--i:22"></i><i style="--i:23"></i><i style="--i:24"></i><i style="--i:25"></i><i style="--i:26"></i><i style="--i:27"></i><i style="--i:28"></i><i style="--i:29"></i></div>
+      <p class="fact">Panne détectée en 30 secondes</p>
+      <p class="links"><button class="btn" type="button" data-fiche="onetech">Lire le projet</button> <a class="go" href="https://github.com/alouichadi48-ship-it/one-tech-reseau-multisite" target="_blank" rel="noopener">GitHub <i aria-hidden="true"></i></a></p></li>
+    <li class="rv"><h3>Secure &amp; HA Network</h3>
+      <p>Le réseau d'une clinique fictive sous Packet Tracer. Un routeur de sortie tombe, aucun ping n'est perdu.</p>
+      <div class="cases play" style="--n:15" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i></div>
+      <p class="fact">15 tests d'accès sur 15 conformes</p>
+      <p class="links"><button class="btn" type="button" data-fiche="clinique">Lire le projet</button> <a class="go" href="https://github.com/alouichadi48-ship-it/secure-ha-enterprise-network" target="_blank" rel="noopener">GitHub <i aria-hidden="true"></i></a></p></li>
+    <li class="rv"><h3>Market Lab</h3>
+      <p>Une application déployée avec Docker, Kubernetes et Ansible, surveillée avec Prometheus et Grafana.</p>
+      <div class="cases play" style="--n:5" aria-hidden="true"><i style="--i:0" class=deja></i><i style="--i:1" class=deja></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i></div>
+      <p class="fact">De 2 à 5 copies quand la charge monte</p>
+      <p class="links"><button class="btn" type="button" data-fiche="market">Lire le projet</button> <a class="lien" href="https://onyx-market-lab.pages.dev" target="_blank" rel="noopener">Démo</a> <a class="go" href="https://github.com/alouichadi48-ship-it/ONYX-Market-Lab" target="_blank" rel="noopener">GitHub <i aria-hidden="true"></i></a></p></li>
+  </ul>
 </section>
 
 <section class="goal" id="objectif">
   <h2 class="rv">Mon objectif</h2>
   <div class="rv">
-    <p class="big">Approfondir l'architecture des réseaux, la cybersécurité et l'automatisation en Master 1.</p>
-    <p>Pendant mon stage chez One Tech, j'ai simulé un réseau d'entreprise. Je l'ai ensuite repris à titre personnel pour ajouter un second routeur central, la supervision et des sauvegardes automatiques. C'est dans cette direction que je veux continuer.</p>
+    <p class="big">Apprendre en master à concevoir, faire évoluer et sécuriser des infrastructures réseau, système et cloud.</p>
   </div>
 </section>
 
@@ -141,6 +148,122 @@
   </ul>
 </section>
 </main>
+
+<dialog class="fiche" id="huawei" aria-labelledby="huawei-t">
+  <button class="fermer" type="button">Fermer</button>
+  <h2 id="huawei-t">Réseau d'entreprise multisite</h2>
+  <p class="pb">Une entreprise a deux sites et héberge une ONG dans le même bâtiment. Chaque service doit accéder seulement à ce qui le concerne, et un employé doit pouvoir travailler de l'extérieur.</p>
+  <div class="deux">
+    <section><h3>Ce que j'ai construit</h3>
+    <ul>
+      <li>14 VLAN dont tout le trafic passe par le pare-feu, avec 19 règles</li>
+      <li>Un Wi-Fi centralisé : 4 points d'accès et 4 réseaux, dont un pour les invités</li>
+      <li>Un VPN L2TP/IPsec chiffré en AES-256, ouvert depuis un vrai PC Windows</li>
+      <li>Une sortie Internet séparée pour l'ONG</li>
+    </ul></section>
+    <section><h3>Ce que les tests montrent</h3>
+    <dl>
+      <div><dt>Fichier écrit puis relu par le VPN, dossier Direction</dt><dd>réussi</dd></div>
+      <div><dt>Dossiers Finance et IT avec le même compte</dt><dd>refusés</dd></div>
+      <div><dt>Invité, ouvrier et ONG vers l'Intranet</dt><dd>refusés</dd></div>
+      <div><dt>Points d'accès Wi-Fi en service</dt><dd>4 sur 4</dd></div>
+    </dl></section>
+  </div>
+  <section class="cle"><h3>Le point clé</h3><p>Windows refusait le VPN avec l'erreur 809. En suivant la négociation étape par étape, j'ai vu que le chiffrement marchait et qu'il manquait une règle pour le port UDP 1701.</p></section>
+  <p class="links"><a class="go" href="https://github.com/alouichadi48-ship-it/reseau-entreprise-huawei-ensp" target="_blank" rel="noopener">Voir sur GitHub <i aria-hidden="true"></i></a></p>
+</dialog>
+<dialog class="fiche" id="soc" aria-labelledby="soc-t">
+  <button class="fermer" type="button">Fermer</button>
+  <h2 id="soc-t">Mini SOC</h2>
+  <p class="pb">Un outil de surveillance produit des centaines d'alertes. Il faut repérer celles qui comptent, et savoir quoi faire quand elles arrivent.</p>
+  <div class="deux">
+    <section><h3>Ce que j'ai construit</h3>
+    <ul>
+      <li>Wazuh installé avec Docker sur une seule machine</li>
+      <li>5 règles de détection écrites et testées par moi</li>
+      <li>Un site en français : explication, actions à faire, notes et suivi de chaque incident</li>
+      <li>Un compte en lecture seule pour le site, et aucun port ouvert vers l'extérieur</li>
+    </ul></section>
+    <section><h3>Ce que les tests montrent</h3>
+    <dl>
+      <div><dt>Service web arrêté</dt><dd>détecté en 9 s</dd></div>
+      <div><dt>Compte ajouté aux administrateurs</dt><dd>détecté</dd></div>
+      <div><dt>Fichier important modifié</dt><dd>détecté</dd></div>
+      <div><dt>Le site essaie d'écrire dans Wazuh</dt><dd>refusé</dd></div>
+    </dl></section>
+  </div>
+  <section class="cle"><h3>Le point clé</h3><p>Le service était arrêté, mais Wazuh le voyait encore actif : son processus terminé restait visible dans le conteneur. Une option de Docker le nettoie, et l'alerte part maintenant en quelques secondes.</p></section>
+  <p class="links"><a class="btn" href="mini-soc/">Essayer la démo</a> <a class="go" href="https://github.com/alouichadi48-ship-it/mini-soc-wazuh" target="_blank" rel="noopener">Voir sur GitHub <i aria-hidden="true"></i></a></p>
+</dialog>
+<dialog class="fiche" id="onetech" aria-labelledby="onetech-t">
+  <button class="fermer" type="button">Fermer</button>
+  <h2 id="onetech-t">One Tech multisite</h2>
+  <p class="pb">Pendant mon stage, les trois sites dépendaient d'un seul routeur central. S'il tombait, tout était coupé.</p>
+  <div class="deux">
+    <section><h3>Ce que j'ai construit</h3>
+    <ul>
+      <li>Un second routeur central qui prend le relais avec HSRP et OSPF</li>
+      <li>Un VPN IPsec entre les deux agences</li>
+      <li>Un pare-feu pfSense et une zone séparée pour le serveur web</li>
+      <li>La supervision Zabbix et la sauvegarde des routeurs avec Ansible</li>
+    </ul></section>
+    <section><h3>Ce que les tests montrent</h3>
+    <dl>
+      <div><dt>Tests d'accès conformes</dt><dd>16 sur 16</dd></div>
+      <div><dt>Panne du routeur, alerte Zabbix</dt><dd>30 s</dd></div>
+      <div><dt>Pings perdus du siège vers Internet pendant la panne</dt><dd>2 sur 45</dd></div>
+      <div><dt>Voisins OSPF retrouvés après le redémarrage</dt><dd>tous</dd></div>
+    </dl></section>
+  </div>
+  <section class="cle"><h3>Le point clé</h3><p>Au premier essai, la panne faisait perdre 6 pings sur 45 vers Internet. J'ai réduit les minuteurs OSPF et HSRP, puis refait la même mesure : 2 pings perdus.</p></section>
+  <p class="links"><a class="go" href="https://github.com/alouichadi48-ship-it/one-tech-reseau-multisite" target="_blank" rel="noopener">Voir sur GitHub <i aria-hidden="true"></i></a></p>
+</dialog>
+<dialog class="fiche" id="clinique" aria-labelledby="clinique-t">
+  <button class="fermer" type="button">Fermer</button>
+  <h2 id="clinique-t">Secure &amp; HA Network</h2>
+  <p class="pb">Dans une clinique, le réseau doit continuer à marcher quand un équipement tombe, et un visiteur ne doit jamais atteindre les données médicales.</p>
+  <div class="deux">
+    <section><h3>Ce que j'ai construit</h3>
+    <ul>
+      <li>Deux routeurs de sortie et deux switches de cœur qui se remplacent</li>
+      <li>6 services séparés : médical, administration, IT, visiteurs, serveurs et équipements médicaux</li>
+      <li>Des protections contre les faux serveurs DHCP et les postes inconnus</li>
+      <li>IPv4 et IPv6</li>
+    </ul></section>
+    <section><h3>Ce que les tests montrent</h3>
+    <dl>
+      <div><dt>Routeur de sortie éteint pendant un ping</dt><dd>0 perdu</dd></div>
+      <div><dt>Tests d'accès conformes</dt><dd>15 sur 15</dd></div>
+      <div><dt>Visiteur vers les serveurs</dt><dd>refusé</dd></div>
+      <div><dt>Poste inconnu branché à la place d'un PC médical</dt><dd>bloqué</dd></div>
+    </dl></section>
+  </div>
+  <section class="cle"><h3>Le point clé</h3><p>J'ai branché un faux serveur DHCP chez les visiteurs. Sans protection, le PC prenait la passerelle du pirate. Avec DHCP Snooping, il garde la bonne.</p></section>
+  <p class="links"><a class="go" href="https://github.com/alouichadi48-ship-it/secure-ha-enterprise-network" target="_blank" rel="noopener">Voir sur GitHub <i aria-hidden="true"></i></a></p>
+</dialog>
+<dialog class="fiche" id="market" aria-labelledby="market-t">
+  <button class="fermer" type="button">Fermer</button>
+  <h2 id="market-t">Market Lab</h2>
+  <p class="pb">Installer un serveur à la main prend du temps et donne un résultat différent à chaque fois. Je voulais une infrastructure que je peux reconstruire à l'identique.</p>
+  <div class="deux">
+    <section><h3>Ce que j'ai construit</h3>
+    <ul>
+      <li>Installation automatique d'AlmaLinux, puis configuration avec Ansible</li>
+      <li>L'application en conteneurs, avec Docker puis Kubernetes</li>
+      <li>La supervision avec Prometheus et Grafana</li>
+      <li>Des tests et des contrôles de sécurité avant chaque mise en ligne</li>
+    </ul></section>
+    <section><h3>Ce que les tests montrent</h3>
+    <dl>
+      <div><dt>Installation complète, sans intervention</dt><dd>6 min environ</dd></div>
+      <div><dt>Copie supprimée, puis recréée</dt><dd>3 s</dd></div>
+      <div><dt>Copies pendant un test de charge</dt><dd>de 2 à 5</dd></div>
+      <div><dt>Failles connues dans l'image</dt><dd>0</dd></div>
+    </dl></section>
+  </div>
+  <section class="cle"><h3>Le point clé</h3><p>Au deuxième lancement, Ansible ne modifie plus rien : le serveur est exactement dans l'état décrit. C'est ce qui prouve que la configuration est fiable.</p></section>
+  <p class="links"><a class="btn" href="https://onyx-market-lab.pages.dev" target="_blank" rel="noopener">Essayer la démo</a> <a class="go" href="https://github.com/alouichadi48-ship-it/ONYX-Market-Lab" target="_blank" rel="noopener">Voir sur GitHub <i aria-hidden="true"></i></a></p>
+</dialog>
 
 <footer id="contact">
   <h2 class="rv">Me contacter</h2>

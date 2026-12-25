@@ -2,16 +2,29 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 
+/* Compteur : de zéro à la valeur mesurée */
+function compter(el) {
+  if (!el || calm) return;
+  const fin = +el.dataset.compte, debut = performance.now();
+  const pas = (t) => {
+    const k = Math.min(1, Math.max(0, (t - debut - 250) / 1300));
+    el.textContent = Math.round(k * fin);
+    if (k < 1) requestAnimationFrame(pas);
+  };
+  requestAnimationFrame(pas);
+}
+
 /* Apparition des blocs */
 const io = new IntersectionObserver((list) => {
   let n = 0;
   for (const e of list) if (e.isIntersecting) {
     e.target.style.setProperty("--d", n++ * 0.08 + "s");
     e.target.classList.add("in");
+    compter(e.target.querySelector("[data-compte]"));
     io.unobserve(e.target);
   }
 }, { rootMargin: "0px 0px -8% 0px" });
-$$(".rv").forEach((el) => io.observe(el));
+$$(".rv, .play").forEach((el) => io.observe(el));
 
 /* Effets liés au défilement */
 const cards = $$(".card"), line = $(".line"), slide = $(".slide p"), top_ = $(".top");
@@ -57,3 +70,35 @@ if (!calm && matchMedia("(hover: hover)").matches) {
     });
   });
 }
+
+/* Le nom réagit à la souris : les lettres proches s'affinent */
+if (!calm && matchMedia("(hover: hover)").matches) {
+  const nom = $("h1"), lettres = $$("h1 i");
+  nom.addEventListener("pointermove", (e) => {
+    for (const l of lettres) {
+      const r = l.getBoundingClientRect();
+      const d = Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2);
+      l.style.setProperty("--g", Math.round(800 - 500 * Math.max(0, 1 - d / 190)));
+    }
+  });
+  nom.addEventListener("pointerleave", () => lettres.forEach((l) => l.style.removeProperty("--g")));
+}
+
+/* Fiches de projet */
+$$("[data-fiche]").forEach((b) => b.addEventListener("click", () => {
+  const f = document.getElementById(b.dataset.fiche);
+  f.showModal();
+  f.scrollTop = 0;
+}));
+$$(".fiche").forEach((f) => f.addEventListener("click", (e) => {
+  if (e.target.closest(".fermer")) return f.close();
+  const r = f.getBoundingClientRect();
+  if (e.target === f && e.clientX < r.left) f.close();
+}));
+
+/* Au clavier, une carte recouverte par la suivante revient à l'écran */
+cards[0].addEventListener("focusin", (e) => {
+  if (e.target.matches(":focus-visible") && cards[1].getBoundingClientRect().top < e.target.getBoundingClientRect().bottom) {
+    $(".stack").scrollIntoView();
+  }
+});
